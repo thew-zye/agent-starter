@@ -38,7 +38,7 @@ jobs:
       CORE_API_TOKEN: ci-only-token-not-a-secret
       DRY_RUN: 'true'
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
@@ -76,7 +76,7 @@ jobs:
       CORE_API_TOKEN: ci-only-token-not-a-secret
       DRY_RUN: 'true'
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
@@ -100,7 +100,7 @@ jobs:
       DATABASE_URL: postgres://cos:cos@localhost:5432/cos
       CORE_API_TOKEN: ci-only-token-not-a-secret
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - run: docker build --target core -t agent-starter-core .
       - run: docker build --target slack-app -t agent-starter-slack .
       - run: docker build -t agent-starter-worker workers/claude-code
